@@ -18,6 +18,9 @@ from pylosai.providers.schemas import (
     ChatCompletionResponse,
     ChatMessage,
     DeltaMessage,
+    EmbeddingData,
+    EmbeddingRequest,
+    EmbeddingResponse,
     ModelInfo,
     UsageInfo,
 )
@@ -207,3 +210,30 @@ class OllamaProvider(BaseProvider):
             return response.status_code == 200
         except httpx.HTTPError:
             return False
+
+    async def create_embeddings(self, request: EmbeddingRequest) -> EmbeddingResponse:
+        """Call Ollama /api/embed and translate to OpenAI EmbeddingResponse."""
+        inputs = [request.input] if isinstance(request.input, str) else request.input
+        try:
+            response = await self._client.post(
+                f"{self._base_url}/api/embed",
+                json={"model": self._normalize_model(request.model), "input": inputs},
+                timeout=self._timeout,
+            )
+        except httpx.TimeoutException as exc:
+            raise ProviderError(
+                "Ollama embeddings timed out.", status_code=504, code="timeout"
+            ) from exc
+        except httpx.HTTPError as exc:
+            raise ProviderError(f"Ollama embeddings error: {exc}") from exc
+
+        if response.status_code >= 400:
+            raise ProviderError(
+                f"Ollama returned HTTP {response.status_code}: {response.text}",
+                status_code=response.status_code,
+            )
+        vectors: list[list[float]] = response.json().get("embeddings", [])
+        return EmbeddingResponse(
+            data=[EmbeddingData(index=i, embedding=vec) for i, vec in enumerate(vectors)],
+            model=request.model,
+        )

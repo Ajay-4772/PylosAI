@@ -4,9 +4,11 @@ import uuid
 from datetime import datetime
 from typing import Any
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     Boolean,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     LargeBinary,
@@ -172,6 +174,27 @@ class Budget(Base):
     soft_alert_ratio: Mapped[float] = mapped_column(Numeric(4, 3), nullable=False, default=0.8)
     spent_usd: Mapped[float] = mapped_column(Numeric(12, 6), nullable=False, default=0.0)
     period_month: Mapped[str] = mapped_column(String(7), nullable=False)  # YYYY-MM
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class SemanticCacheEntry(Base):
+    """Semantic cache entry backed by pgvector cosine similarity."""
+
+    __tablename__ = "semantic_cache"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+    )
+    model: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    temperature_bucket: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    system_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    prompt_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    embedding: Mapped[list[float]] = mapped_column(Vector(), nullable=False)
+    response_json: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

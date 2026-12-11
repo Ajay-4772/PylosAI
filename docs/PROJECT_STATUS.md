@@ -9,7 +9,7 @@ Living document tracking phase progress, architectural decisions, assumptions, a
 - [x] **Phase 2: Auth and multi-tenancy** — Alembic migrations, orgs/teams/users/roles, hashed API keys, AES-256-GCM encrypted provider credentials, `FORCE ROW LEVEL SECURITY` with `app_user`, append-only `audit_logs`, `/admin` API
 - [x] **Phase 3: Routing and reliability** — Model aliases, fallback chains, weighted load balancing, exponential backoff retries with jitter, per-provider `CircuitBreaker`, pre-stream fallback, and chaos tests
 - [x] **Phase 4: Rate limits and budgets** — Redis Lua token bucket (RPM/TPM), per key/team/model limits, monthly budgets with soft alerts and hard stops, Alembic migration `0002` with `FORCE ROW LEVEL SECURITY`
-- [ ] **Phase 5: Caching** — Exact cache (Redis) + semantic cache (pgvector), `/v1/embeddings`, TTL, bypass headers
+- [x] **Phase 5: Caching** — Exact cache (Redis) + semantic cache (pgvector), `/v1/embeddings`, TTL, bypass headers, `X-Cache` headers, false-hit safety tests
 - [ ] **Phase 6: Cost and usage** — Pricing table, token counting, per-request cost, daily rollups, usage API
 - [ ] **Phase 7: Guardrails** — PII masking/unmasking, prompt-injection heuristics, blocklists, plugin hooks
 - [ ] **Phase 8: Observability** — Async batched request logging, OpenTelemetry traces, Prometheus metrics, Grafana JSON, request replay

@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from pylosai import __version__
 from pylosai.api.admin import router as admin_router
 from pylosai.api.chat import router as chat_router
+from pylosai.api.embeddings import router as embeddings_router
 from pylosai.api.health import router as health_router
 from pylosai.api.models import router as models_router
 from pylosai.config import Settings, get_settings
@@ -136,6 +137,7 @@ def create_app(
     application.include_router(health_router)
     application.include_router(models_router)
     application.include_router(chat_router)
+    application.include_router(embeddings_router)
     application.include_router(admin_router)
     return application
 

@@ -5,9 +5,12 @@ from collections.abc import AsyncIterator
 
 import httpx
 
+from pylosai.core.errors import ProviderError
 from pylosai.providers.schemas import (
     ChatCompletionRequest,
     ChatCompletionResponse,
+    EmbeddingRequest,
+    EmbeddingResponse,
     ModelInfo,
 )
 
@@ -46,3 +49,11 @@ class BaseProvider(ABC):
     @abstractmethod
     async def health_check(self) -> bool:
         """Return True if the provider is reachable and configured."""
+
+    async def create_embeddings(self, request: EmbeddingRequest) -> EmbeddingResponse:
+        """Generate embeddings; providers without an embeddings API raise 501."""
+        raise ProviderError(
+            f"Provider '{self.name}' does not support /v1/embeddings.",
+            status_code=501,
+            code="not_implemented",
+        )

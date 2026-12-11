@@ -1,13 +1,18 @@
 """OpenAI-compatible /v1/chat/completions endpoint."""
 
-from fastapi import APIRouter, Request
+import uuid
+
+from fastapi import APIRouter, Request, Response
 from fastapi.responses import StreamingResponse
 
+from pylosai.core.cache import ResponseCache
 from pylosai.core.router import ModelRouter
 from pylosai.providers.base import BaseProvider
 from pylosai.providers.schemas import ChatCompletionRequest, ChatCompletionResponse
 
 router = APIRouter(prefix="/v1", tags=["chat"])
+
+_DEFAULT_PUBLIC_ORG = uuid.UUID("00000000-0000-0000-0000-000000000000")
 
 
 def _get_router(request: Request) -> ModelRouter:
@@ -21,9 +26,10 @@ def _get_router(request: Request) -> ModelRouter:
 @router.post("/chat/completions", response_model=None)
 async def chat_completions(
     request: Request,
+    response: Response,
     payload: ChatCompletionRequest,
 ) -> ChatCompletionResponse | StreamingResponse:
-    """Handle non-streaming and streaming SSE chat completions via ModelRouter."""
+    """Handle non-streaming (with optional cache) and streaming SSE chat completions."""
     model_router = _get_router(request)
 
     if payload.stream:
@@ -37,4 +43,18 @@ async def chat_completions(
             },
         )
 
-    return await model_router.chat_completion(payload)
+    cache: ResponseCache | None = getattr(request.app.state, "cache", None)
+    if cache is not None:
+        lookup = await cache.lookup(
+            org_id=_DEFAULT_PUBLIC_ORG,
+            request=payload,
+            headers=request.headers,
+        )
+        response.headers["X-Cache"] = lookup.status
+        if lookup.response is not None:
+            return lookup.response
+
+    result = await model_router.chat_completion(payload)
+    if cache is not None:
+        await cache.store(org_id=_DEFAULT_PUBLIC_ORG, request=payload, response=result)
+    return result

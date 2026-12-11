@@ -9,6 +9,8 @@ from pylosai.providers.base import BaseProvider
 from pylosai.providers.schemas import (
     ChatCompletionRequest,
     ChatCompletionResponse,
+    EmbeddingRequest,
+    EmbeddingResponse,
     ModelInfo,
 )
 
@@ -142,3 +144,28 @@ class OpenAIProvider(BaseProvider):
             return response.status_code == 200
         except httpx.HTTPError:
             return False
+
+    async def create_embeddings(self, request: EmbeddingRequest) -> EmbeddingResponse:
+        """Call OpenAI /embeddings endpoint."""
+        payload = request.model_dump(exclude_none=True)
+        payload["model"] = self._normalize_model(request.model)
+        try:
+            response = await self._client.post(
+                f"{self._base_url}/embeddings",
+                headers=self._headers(),
+                json=payload,
+                timeout=self._timeout,
+            )
+        except httpx.TimeoutException as exc:
+            raise ProviderError(
+                "OpenAI embeddings timed out.", status_code=504, code="timeout"
+            ) from exc
+        except httpx.HTTPError as exc:
+            raise ProviderError(f"OpenAI embeddings error: {exc}") from exc
+
+        if response.status_code >= 400:
+            raise ProviderError(
+                f"OpenAI returned HTTP {response.status_code}: {response.text}",
+                status_code=response.status_code,
+            )
+        return EmbeddingResponse.model_validate(response.json())
