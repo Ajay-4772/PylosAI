@@ -42,3 +42,6 @@ Thumbs.db
 .docker/
 pgdata/
 redisdata/
+
+# Personal learning notes (excluded from git)
+learning_notes/
