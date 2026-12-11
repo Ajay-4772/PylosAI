@@ -27,6 +27,12 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://pylosai:pylosai_dev_password@localhost:5432/pylosai"
     redis_url: str = "redis://localhost:6379/0"
 
+    # Upstream providers (Phase 1)
+    openai_api_key: SecretStr | None = None
+    openai_base_url: str = "https://api.openai.com/v1"
+    ollama_base_url: str = "http://localhost:11434"
+    request_timeout_seconds: float = Field(default=60.0, gt=0.0, le=600.0)
+
     @field_validator("log_level", mode="before")
     @classmethod
     def _normalize_log_level(cls, value: object) -> object:
