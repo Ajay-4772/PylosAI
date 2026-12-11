@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from redis.asyncio import Redis
 
 from pylosai import __version__
 from pylosai.api.admin import router as admin_router
@@ -16,10 +17,14 @@ from pylosai.api.models import router as models_router
 from pylosai.api.observability import router as observability_router
 from pylosai.api.usage import router as usage_router
 from pylosai.config import Settings, get_settings
+from pylosai.core.cache import ResponseCache
 from pylosai.core.errors import register_exception_handlers
+from pylosai.core.guardrails import GuardrailPipeline
 from pylosai.core.middleware import RequestIDMiddleware
+from pylosai.core.ratelimit import RateLimiter
 from pylosai.core.router import ModelRouter
 from pylosai.db.session import create_engine_and_sessionmaker
+from pylosai.observability.logging import AsyncBatchLogger
 from pylosai.providers.anthropic import AnthropicProvider
 from pylosai.providers.base import BaseProvider
 from pylosai.providers.gemini import GeminiProvider
@@ -112,8 +117,19 @@ def create_app(
             return
 
         engine, session_factory = create_engine_and_sessionmaker(resolved_settings.database_url)
+        redis_client = Redis.from_url(resolved_settings.redis_url, decode_responses=False)
+        batch_logger = AsyncBatchLogger(session_factory)
+        batch_logger.start()
+
         app.state.db_engine = engine
         app.state.session_factory = session_factory
+        app.state.redis = redis_client
+        app.state.rate_limiter = RateLimiter(redis_client)
+        app.state.cache = (
+            ResponseCache(redis_client=redis_client) if resolved_settings.enable_cache else None
+        )
+        app.state.guardrails = GuardrailPipeline() if resolved_settings.enable_guardrails else None
+        app.state.batch_logger = batch_logger
 
         async with httpx.AsyncClient() as client:
             app.state.http_client = client
@@ -122,6 +138,8 @@ def create_app(
             app.state.router = router or ModelRouter(built_providers)
             yield
 
+        await batch_logger.stop()
+        await redis_client.aclose()
         await engine.dispose()
 
     application = FastAPI(
