@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     host: str = "0.0.0.0"
     port: int = Field(default=8000, ge=1, le=65535)
+    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 
     secret_key: SecretStr = Field(default=SecretStr("change-me-in-production"))
     database_url: str = "postgresql+asyncpg://pylosai:pylosai_dev_password@localhost:5432/pylosai"

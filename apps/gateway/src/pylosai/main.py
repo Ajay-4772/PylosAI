@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from pylosai import __version__
 from pylosai.api.admin import router as admin_router
@@ -134,6 +135,13 @@ def create_app(
     application.state.router = router or ModelRouter(application.state.providers)
 
     application.add_middleware(RequestIDMiddleware)
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=resolved_settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     register_exception_handlers(application)
 
     application.include_router(health_router)
