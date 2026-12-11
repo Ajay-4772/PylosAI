@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 4: Atomic Redis Lua token-bucket rate limiter (`RPM` and `TPM` per key/team/model with `fail_open`/`fail_closed` Redis resilience), Postgres monthly `Budget` enforcer (soft alerts and hard stops), Alembic migration `0002_rate_limits_budgets` with `FORCE ROW LEVEL SECURITY`, and live Redis/Postgres tests.
 - Phase 3: `CircuitBreaker` (`CLOSED`/`OPEN`/`HALF_OPEN`), `ModelRouter` (model aliases, weighted load balancing, exponential backoff + jitter retries, pre-stream fallback, safe mid-stream SSE error handling), and chaos test suite.
 - Phase 2: Multi-tenant PostgreSQL schema & Alembic migration (`0001_initial_auth_rls`) with `FORCE ROW LEVEL SECURITY`, unprivileged `app_user` role, append-only `audit_logs` trigger, SHA-256 API key hashing, AES-256-GCM provider credential encryption, `/admin` API, and live Postgres RLS tests.
 - Phase 1: Core proxy endpoints (`/health`, `/ready`, `/v1/models`, `/v1/chat/completions` with SSE streaming), `BaseProvider`, adapters for OpenAI, Ollama, Anthropic, Gemini, Groq, and Generic OpenAI-compatible servers, `X-Request-ID` middleware, unified OpenAI-compatible error handling, and `MockTransport` contract tests.

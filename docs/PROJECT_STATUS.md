@@ -8,7 +8,7 @@ Living document tracking phase progress, architectural decisions, assumptions, a
 - [x] **Phase 1: Core proxy** — `/health`, `/ready`, `/v1/models`, `/v1/chat/completions` (stream & non-stream SSE), `BaseProvider`, OpenAI, Ollama, Anthropic, Gemini, Groq, and Generic OpenAI-compatible adapters, `X-Request-ID` middleware, unified error handling, contract tests
 - [x] **Phase 2: Auth and multi-tenancy** — Alembic migrations, orgs/teams/users/roles, hashed API keys, AES-256-GCM encrypted provider credentials, `FORCE ROW LEVEL SECURITY` with `app_user`, append-only `audit_logs`, `/admin` API
 - [x] **Phase 3: Routing and reliability** — Model aliases, fallback chains, weighted load balancing, exponential backoff retries with jitter, per-provider `CircuitBreaker`, pre-stream fallback, and chaos tests
-- [ ] **Phase 4: Rate limits and budgets** — Redis Lua token bucket (RPM/TPM), per key/team/model limits, monthly budgets
+- [x] **Phase 4: Rate limits and budgets** — Redis Lua token bucket (RPM/TPM), per key/team/model limits, monthly budgets with soft alerts and hard stops, Alembic migration `0002` with `FORCE ROW LEVEL SECURITY`
 - [ ] **Phase 5: Caching** — Exact cache (Redis) + semantic cache (pgvector), `/v1/embeddings`, TTL, bypass headers
 - [ ] **Phase 6: Cost and usage** — Pricing table, token counting, per-request cost, daily rollups, usage API
 - [ ] **Phase 7: Guardrails** — PII masking/unmasking, prompt-injection heuristics, blocklists, plugin hooks

@@ -1,10 +1,20 @@
-"""SQLAlchemy 2.0 ORM models for multi-tenancy, auth, and audit logging."""
+"""SQLAlchemy 2.0 ORM models for multi-tenancy, auth, limits, budgets, and audit logging."""
 
 import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, LargeBinary, String, Text, func
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    Numeric,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -124,6 +134,44 @@ class AuditLog(Base):
     metadata_: Mapped[dict[str, Any]] = mapped_column(
         "metadata", JSONB, nullable=False, default=dict
     )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class RateLimitPolicy(Base):
+    """Per-key, per-team, or per-model RPM/TPM rate limit policy."""
+
+    __tablename__ = "rate_limit_policies"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+    )
+    scope_type: Mapped[str] = mapped_column(String(32), nullable=False)  # key | team | model
+    scope_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    rpm_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
+    tpm_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=100_000)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class Budget(Base):
+    """Monthly spend budget with soft-alert and hard-stop thresholds (USD)."""
+
+    __tablename__ = "budgets"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    org_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False
+    )
+    scope_type: Mapped[str] = mapped_column(String(32), nullable=False)  # org | team | key
+    scope_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    monthly_limit_usd: Mapped[float] = mapped_column(Numeric(12, 6), nullable=False)
+    soft_alert_ratio: Mapped[float] = mapped_column(Numeric(4, 3), nullable=False, default=0.8)
+    spent_usd: Mapped[float] = mapped_column(Numeric(12, 6), nullable=False, default=0.0)
+    period_month: Mapped[str] = mapped_column(String(7), nullable=False)  # YYYY-MM
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
