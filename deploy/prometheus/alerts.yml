@@ -1,0 +1,36 @@
+groups:
+  - name: pylosai_gateway_alerts
+    rules:
+      - alert: PylosAIGatewayDown
+        expr: up{job="pylosai-gateway"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PylosAI Gateway is down"
+          description: "Prometheus cannot scrape gateway:8000/metrics for 1 minute."
+
+      - alert: PylosAIHigh5xxRate
+        expr: |
+          (
+            sum(rate(pylosai_requests_total{status_code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(pylosai_requests_total[5m])), 1)
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on PylosAI Gateway (>5%)"
+
+      - alert: PylosAIHighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(pylosai_request_duration_seconds_bucket[5m])) by (le)
+          ) > 5.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PylosAI Gateway p95 latency exceeded 5 seconds"
