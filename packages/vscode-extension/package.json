@@ -4,7 +4,7 @@
   "description": "Live AI gateway status, recent requests, and spend in VS Code",
   "version": "0.1.0",
   "publisher": "pylosai",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
   },

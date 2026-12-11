@@ -4,7 +4,7 @@ Living document tracking phase progress, architectural decisions, assumptions, a
 
 ## Phase Checklist
 
-- [x] **Phase 0: Foundation** — Repo, Apache-2.0 license, monorepo layout, `uv` + `ruff` + `mypy` + `pytest`, `docker-compose.yml` (Postgres pgvector + Redis), GitHub Actions CI, typed env config
+- [x] **Phase 0: Foundation** — Repo, MIT license, monorepo layout, `uv` + `ruff` + `mypy` + `pytest`, `docker-compose.yml` (Postgres pgvector + Redis), GitHub Actions CI, typed env config
 - [x] **Phase 1: Core proxy** — `/health`, `/ready`, `/v1/models`, `/v1/chat/completions` (stream & non-stream SSE), `BaseProvider`, OpenAI, Ollama, Anthropic, Gemini, Groq, and Generic OpenAI-compatible adapters, `X-Request-ID` middleware, unified error handling, contract tests
 - [x] **Phase 2: Auth and multi-tenancy** — Alembic migrations, orgs/teams/users/roles, hashed API keys, AES-256-GCM encrypted provider credentials, `FORCE ROW LEVEL SECURITY` with `app_user`, append-only `audit_logs`, `/admin` API
 - [x] **Phase 3: Routing and reliability** — Model aliases, fallback chains, weighted load balancing, exponential backoff retries with jitter, per-provider `CircuitBreaker`, pre-stream fallback, and chaos tests
