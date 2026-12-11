@@ -5,9 +5,10 @@ All notable changes to **PylosAI** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-11
 
 ### Added
+- Phase 12: Benchmark harness (`benchmarks/run_bench.py`, `benchmarks/k6_gateway.js`, `benchmarks/BENCHMARK_REPORT.md`), `docs/SECURITY_AUDIT.md`, MkDocs Material site (`mkdocs.yml`, `docs/index.md`, `docs/quickstart.md`, `docs/architecture.md`), and `v0.1.0` release.
 - Phase 11: Multi-stage non-root Dockerfiles (`deploy/docker/gateway.Dockerfile`, `dashboard.Dockerfile`), `deploy/caddy/Caddyfile`, `deploy/docker/docker-compose.prod.yml`, and Kubernetes Helm chart (`deploy/helm/pylosai`).
 - Phase 10: `packages/cli` (`pylosai` Typer + Rich CLI), `packages/sdk-python` (`PylosAIClient` / `AsyncPylosAIClient`), `packages/sdk-js` (`@pylosai/sdk`), `packages/langchain-callback` (`PylosAICostCallback`), and `packages/vscode-extension` (`pylosai-vscode`).
 - Phase 9: Next.js 15 App Router admin dashboard (`apps/dashboard`) with `/login`, `/` overview, `/logs` + replay, `/usage` + pricing editor, `/keys` management, and `/teams` + provider health/credentials, plus gateway `CORSMiddleware`.

@@ -16,7 +16,7 @@ Living document tracking phase progress, architectural decisions, assumptions, a
 - [x] **Phase 9: Dashboard** — Next.js App Router + TypeScript + Tailwind + Recharts UI (`/login`, `/`, `/logs` with replay, `/usage` & pricing, `/keys`, `/teams` & providers) talking exclusively to `/admin` + `/ready`
 - [x] **Phase 10: CLI, SDKs, plugins** — Typer + Rich CLI (`pylosai`), Python SDK (`pylosai-sdk`), JS/TS SDK (`@pylosai/sdk`), LangChain/LlamaIndex callback (`pylosai-langchain`), and VS Code extension (`pylosai-vscode`)
 - [x] **Phase 11: Deployment** — Multi-stage non-root Dockerfiles (`gateway.Dockerfile`, `dashboard.Dockerfile`), Caddy HTTPS reverse proxy, `docker-compose.prod.yml`, and Kubernetes Helm chart (`deploy/helm/pylosai`)
-- [ ] **Phase 12: Quality and launch** — Load tests & benchmark report, security audit, MkDocs site, `v0.1.0` release
+- [x] **Phase 12: Quality and launch** — Benchmark harness & `BENCHMARK_REPORT.md`, `SECURITY_AUDIT.md`, MkDocs Material docs (`mkdocs.yml`), full verification suite, and `v0.1.0` release tag
 
 ## Architectural Decisions
 

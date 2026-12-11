@@ -1,0 +1,14 @@
+site_name: PylosAI
+site_description: Production-grade open-source AI gateway
+repo_url: https://github.com/Ajay-4772/PylosAI
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: blue
+nav:
+  - Home: index.md
+  - 5-Minute Quickstart: quickstart.md
+  - Architecture: architecture.md
+  - Security Audit: SECURITY_AUDIT.md
+  - Project Status: PROJECT_STATUS.md

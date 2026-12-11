@@ -8,7 +8,7 @@ Change one line (`base_url`) to get provider fallback, rate limiting, budgets, e
 
 PylosAI is being built in phases. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current progress.
 
-- **Current Phase:** Phase 0 — Foundation
+- **Current Release:** `v0.1.0` — All 13 phases (0–12) complete. See [benchmarks/BENCHMARK_REPORT.md](benchmarks/BENCHMARK_REPORT.md) and [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md).
 
 ## 5-Minute Quickstart (Local Dev)
 
