@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 11: Multi-stage non-root Dockerfiles (`deploy/docker/gateway.Dockerfile`, `dashboard.Dockerfile`), `deploy/caddy/Caddyfile`, `deploy/docker/docker-compose.prod.yml`, and Kubernetes Helm chart (`deploy/helm/pylosai`).
 - Phase 10: `packages/cli` (`pylosai` Typer + Rich CLI), `packages/sdk-python` (`PylosAIClient` / `AsyncPylosAIClient`), `packages/sdk-js` (`@pylosai/sdk`), `packages/langchain-callback` (`PylosAICostCallback`), and `packages/vscode-extension` (`pylosai-vscode`).
 - Phase 9: Next.js 15 App Router admin dashboard (`apps/dashboard`) with `/login`, `/` overview, `/logs` + replay, `/usage` + pricing editor, `/keys` management, and `/teams` + provider health/credentials, plus gateway `CORSMiddleware`.
 - Phase 8: `AsyncBatchLogger` (`asyncio.Queue` non-blocking batched Postgres logger), Alembic migration `0005_request_logs` (`FORCE ROW LEVEL SECURITY`), Prometheus `/metrics`, OpenTelemetry tracing, `/admin/logs` & `/admin/logs/{id}/replay`, and `deploy/grafana/pylosai-dashboard.json`.

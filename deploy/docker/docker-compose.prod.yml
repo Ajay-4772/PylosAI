@@ -1,0 +1,81 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PYLOSAI_DOMAIN: ${PYLOSAI_DOMAIN:-:80}
+    volumes:
+      - ../caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/gateway.Dockerfile
+    image: pylosai:latest
+    restart: unless-stopped
+    environment:
+      PYLOSAI_ENV: production
+      PYLOSAI_SECRET_KEY: ${PYLOSAI_SECRET_KEY:?PYLOSAI_SECRET_KEY must be set}
+      PYLOSAI_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pylosai}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}@postgres:5432/${POSTGRES_DB:-pylosai}
+      PYLOSAI_REDIS_URL: redis://redis:6379/0
+      PYLOSAI_CORS_ORIGINS: ${PYLOSAI_CORS_ORIGINS:-["http://localhost"]}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/dashboard.Dockerfile
+    image: pylosai-dashboard:latest
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pylosai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-pylosai}
+    volumes:
+      - prod_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pylosai} -d ${POSTGRES_DB:-pylosai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - prod_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  caddy_data:
+  caddy_config:
+  prod_pgdata:
+  prod_redisdata:
