@@ -7,12 +7,14 @@ import httpx
 from fastapi import FastAPI
 
 from pylosai import __version__
+from pylosai.api.admin import router as admin_router
 from pylosai.api.chat import router as chat_router
 from pylosai.api.health import router as health_router
 from pylosai.api.models import router as models_router
 from pylosai.config import Settings, get_settings
 from pylosai.core.errors import register_exception_handlers
 from pylosai.core.middleware import RequestIDMiddleware
+from pylosai.db.session import create_engine_and_sessionmaker
 from pylosai.providers.anthropic import AnthropicProvider
 from pylosai.providers.base import BaseProvider
 from pylosai.providers.gemini import GeminiProvider
@@ -102,10 +104,16 @@ def create_app(
             yield
             return
 
+        engine, session_factory = create_engine_and_sessionmaker(resolved_settings.database_url)
+        app.state.db_engine = engine
+        app.state.session_factory = session_factory
+
         async with httpx.AsyncClient() as client:
             app.state.http_client = client
             app.state.providers = _build_default_providers(resolved_settings, client)
             yield
+
+        await engine.dispose()
 
     application = FastAPI(
         title="PylosAI Gateway",
@@ -122,6 +130,7 @@ def create_app(
     application.include_router(health_router)
     application.include_router(models_router)
     application.include_router(chat_router)
+    application.include_router(admin_router)
     return application
 
 
