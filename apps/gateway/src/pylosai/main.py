@@ -14,6 +14,7 @@ from pylosai.api.models import router as models_router
 from pylosai.config import Settings, get_settings
 from pylosai.core.errors import register_exception_handlers
 from pylosai.core.middleware import RequestIDMiddleware
+from pylosai.core.router import ModelRouter
 from pylosai.db.session import create_engine_and_sessionmaker
 from pylosai.providers.anthropic import AnthropicProvider
 from pylosai.providers.base import BaseProvider
@@ -93,6 +94,7 @@ def create_app(
     settings: Settings | None = None,
     *,
     providers: list[BaseProvider] | None = None,
+    router: ModelRouter | None = None,
 ) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     resolved_settings = settings or get_settings()
@@ -101,6 +103,7 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if providers is not None:
             app.state.providers = providers
+            app.state.router = router or ModelRouter(providers)
             yield
             return
 
@@ -110,7 +113,9 @@ def create_app(
 
         async with httpx.AsyncClient() as client:
             app.state.http_client = client
-            app.state.providers = _build_default_providers(resolved_settings, client)
+            built_providers = _build_default_providers(resolved_settings, client)
+            app.state.providers = built_providers
+            app.state.router = router or ModelRouter(built_providers)
             yield
 
         await engine.dispose()
@@ -123,6 +128,7 @@ def create_app(
     )
     application.state.settings = resolved_settings
     application.state.providers = providers or []
+    application.state.router = router or ModelRouter(application.state.providers)
 
     application.add_middleware(RequestIDMiddleware)
     register_exception_handlers(application)
