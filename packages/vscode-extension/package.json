@@ -1,0 +1,46 @@
+{
+  "name": "pylosai-vscode",
+  "displayName": "PylosAI Gateway",
+  "description": "Live AI gateway status, recent requests, and spend in VS Code",
+  "version": "0.1.0",
+  "publisher": "pylosai",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pylosai.refreshStatus",
+        "title": "PylosAI: Refresh Gateway Status"
+      }
+    ],
+    "configuration": {
+      "title": "PylosAI",
+      "properties": {
+        "pylosai.gatewayUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "PylosAI Gateway base URL"
+        },
+        "pylosai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "PylosAI API key for usage and log queries"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.7.3"
+  }
+}

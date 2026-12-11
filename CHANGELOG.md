@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 10: `packages/cli` (`pylosai` Typer + Rich CLI), `packages/sdk-python` (`PylosAIClient` / `AsyncPylosAIClient`), `packages/sdk-js` (`@pylosai/sdk`), `packages/langchain-callback` (`PylosAICostCallback`), and `packages/vscode-extension` (`pylosai-vscode`).
 - Phase 9: Next.js 15 App Router admin dashboard (`apps/dashboard`) with `/login`, `/` overview, `/logs` + replay, `/usage` + pricing editor, `/keys` management, and `/teams` + provider health/credentials, plus gateway `CORSMiddleware`.
 - Phase 8: `AsyncBatchLogger` (`asyncio.Queue` non-blocking batched Postgres logger), Alembic migration `0005_request_logs` (`FORCE ROW LEVEL SECURITY`), Prometheus `/metrics`, OpenTelemetry tracing, `/admin/logs` & `/admin/logs/{id}/replay`, and `deploy/grafana/pylosai-dashboard.json`.
 - Phase 7: `core/guardrails.py` (reversible PII masking/unmasking, prompt-injection heuristics, blocklists, size/token limits), `plugins/base.py` (`GuardrailPlugin` hook interface), `plugins/examples.py` (`SecretLeakGuardrail`, `WordCountLimitPlugin`), and guardrail tests.
