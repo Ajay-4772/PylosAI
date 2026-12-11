@@ -69,7 +69,7 @@ function TeamsAndProvidersContent({ session }: { session: DashboardSession }) {
 
   return (
     <div className="space-y-6">
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-[#991b1b]">{error}</p>}
 
       <Card>
         <h2 className="mb-3 text-base font-semibold">Live Provider Health (/ready)</h2>
@@ -94,11 +94,11 @@ function TeamsAndProvidersContent({ session }: { session: DashboardSession }) {
           />
           <Button type="submit">Create Team</Button>
         </form>
-        <ul className="divide-y text-sm">
+        <ul className="divide-y divide-[#d8ccb8] text-sm">
           {teams.map((t) => (
             <li key={t.id} className="flex justify-between py-2">
               <span className="font-medium">{t.name}</span>
-              <span className="font-mono text-xs text-slate-400">{t.id}</span>
+              <span className="font-mono text-xs text-[#7c7265]">{t.id}</span>
             </li>
           ))}
         </ul>
@@ -110,7 +110,7 @@ function TeamsAndProvidersContent({ session }: { session: DashboardSession }) {
           <select
             value={providerName}
             onChange={(e) => setProviderName(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-lg border border-[#d8ccb8] bg-[#fcf9f4] px-3 py-2 text-sm text-[#111111]"
           >
             <option value="openai">openai</option>
             <option value="anthropic">anthropic</option>
@@ -134,7 +134,7 @@ function TeamsAndProvidersContent({ session }: { session: DashboardSession }) {
           />
           <Button type="submit">Encrypt & Save</Button>
         </form>
-        <ul className="divide-y text-sm">
+        <ul className="divide-y divide-[#d8ccb8] text-sm">
           {providers.map((p) => (
             <li key={p.id} className="flex items-center justify-between py-2">
               <span>

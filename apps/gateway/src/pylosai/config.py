@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     require_auth: bool = False
     enable_guardrails: bool = True
     enable_cache: bool = True
+    kill_switch_ai: bool = False
+    sentry_dsn: SecretStr | None = None
 
     secret_key: SecretStr = Field(default=SecretStr("change-me-in-production"))
     database_url: str = "postgresql+asyncpg://pylosai:pylosai_dev_password@localhost:5432/pylosai"

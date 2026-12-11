@@ -34,16 +34,16 @@ function LogsContent({ session }: { session: DashboardSession }) {
 
   return (
     <div className="space-y-4">
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-[#991b1b]">{error}</p>}
       {replayOutput && (
-        <Card className="border-blue-200 bg-blue-50">
+        <Card className="border-[#111111] bg-[#ede3d2]">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-blue-900">Replay Response</h2>
+            <h2 className="text-sm font-semibold">Replay Response</h2>
             <Button variant="outline" onClick={() => setReplayOutput(null)}>
               Close
             </Button>
           </div>
-          <pre className="max-h-60 overflow-auto rounded bg-white p-3 text-xs text-slate-800">
+          <pre className="max-h-60 overflow-auto rounded bg-[#fcf9f4] p-3 text-xs text-[#111111]">
             {replayOutput}
           </pre>
         </Card>
@@ -51,7 +51,7 @@ function LogsContent({ session }: { session: DashboardSession }) {
       <Card>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b text-xs uppercase text-slate-500">
+            <thead className="border-b border-[#d8ccb8] text-xs uppercase text-[#5a5247]">
               <tr>
                 <th className="py-2">Request ID</th>
                 <th className="py-2">Model</th>
@@ -62,7 +62,7 @@ function LogsContent({ session }: { session: DashboardSession }) {
                 <th className="py-2 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="divide-y divide-[#d8ccb8]">
               {logs.map((log) => (
                 <tr key={log.id}>
                   <td className="py-2 font-mono text-xs">{log.request_id}</td>
@@ -74,7 +74,7 @@ function LogsContent({ session }: { session: DashboardSession }) {
                     </Badge>
                   </td>
                   <td className="py-2">{log.latency_ms.toFixed(1)} ms</td>
-                  <td className="py-2 text-xs text-red-600">{log.error_message ?? "—"}</td>
+                  <td className="py-2 text-xs text-[#991b1b]">{log.error_message ?? "—"}</td>
                   <td className="py-2 text-right">
                     <Button
                       variant="outline"
@@ -88,7 +88,7 @@ function LogsContent({ session }: { session: DashboardSession }) {
               ))}
               {logs.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-6 text-center text-slate-400">
+                  <td colSpan={7} className="py-6 text-center text-[#7c7265]">
                     No request logs found.
                   </td>
                 </tr>

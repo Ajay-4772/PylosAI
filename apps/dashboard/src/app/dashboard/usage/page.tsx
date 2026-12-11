@@ -46,7 +46,7 @@ function UsageContent({ session }: { session: DashboardSession }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {(["model", "provider", "day", "team", "key"] as const).map((tab) => (
           <Button
             key={tab}
@@ -63,10 +63,10 @@ function UsageContent({ session }: { session: DashboardSession }) {
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={usage}>
-              <XAxis dataKey="group_key" fontSize={12} />
-              <YAxis fontSize={12} />
+              <XAxis dataKey="group_key" fontSize={12} stroke="#5a5247" />
+              <YAxis fontSize={12} stroke="#5a5247" />
               <Tooltip />
-              <Bar dataKey="total_cost_usd" fill="#2563eb" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="total_cost_usd" fill="#111111" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -107,9 +107,9 @@ function UsageContent({ session }: { session: DashboardSession }) {
           />
           <Button type="submit">Save Pricing</Button>
         </form>
-        {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
+        {error && <p className="mb-2 text-sm text-[#991b1b]">{error}</p>}
         <table className="w-full text-left text-sm">
-          <thead className="border-b text-xs uppercase text-slate-500">
+          <thead className="border-b border-[#d8ccb8] text-xs uppercase text-[#5a5247]">
             <tr>
               <th className="py-2">Provider</th>
               <th className="py-2">Model</th>
@@ -117,7 +117,7 @@ function UsageContent({ session }: { session: DashboardSession }) {
               <th className="py-2">Output $/1M</th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-[#d8ccb8]">
             {pricing.map((p) => (
               <tr key={p.id}>
                 <td className="py-2">{p.provider_name}</td>

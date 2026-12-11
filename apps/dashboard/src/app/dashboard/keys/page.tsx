@@ -59,21 +59,21 @@ function KeysContent({ session }: { session: DashboardSession }) {
           <Button type="submit">Create Key</Button>
         </form>
         {issuedKey && (
-          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
-            <p className="font-medium text-amber-900">
+          <div className="mt-3 rounded-lg border border-[#111111] bg-[#ede3d2] p-3 text-sm">
+            <p className="font-semibold text-[#111111]">
               Copy this API key now — it will never be shown again:
             </p>
-            <code className="mt-1 block break-all font-mono text-xs text-slate-900">
+            <code className="mt-1 block break-all font-mono text-xs text-[#111111]">
               {issuedKey}
             </code>
           </div>
         )}
-        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-2 text-sm text-[#991b1b]">{error}</p>}
       </Card>
 
       <Card>
         <table className="w-full text-left text-sm">
-          <thead className="border-b text-xs uppercase text-slate-500">
+          <thead className="border-b border-[#d8ccb8] text-xs uppercase text-[#5a5247]">
             <tr>
               <th className="py-2">Name</th>
               <th className="py-2">Prefix</th>
@@ -82,7 +82,7 @@ function KeysContent({ session }: { session: DashboardSession }) {
               <th className="py-2 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-[#d8ccb8]">
             {keys.map((k) => (
               <tr key={k.id}>
                 <td className="py-2 font-medium">{k.name}</td>

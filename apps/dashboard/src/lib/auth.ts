@@ -5,6 +5,9 @@ const STORAGE_KEY = "pylosai_dashboard_session";
 export interface DashboardSession {
   gatewayUrl: string;
   apiKey: string;
+  email?: string;
+  role?: string;
+  refreshToken?: string;
 }
 
 export function loadSession(): DashboardSession | null {
@@ -27,6 +30,9 @@ export function saveSession(session: DashboardSession): void {
     JSON.stringify({
       gatewayUrl: session.gatewayUrl.replace(/\/+$/, ""),
       apiKey: session.apiKey.trim(),
+      email: session.email,
+      role: session.role,
+      refreshToken: session.refreshToken,
     }),
   );
 }

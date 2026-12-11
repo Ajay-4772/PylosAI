@@ -10,6 +10,7 @@ from redis.asyncio import Redis
 
 from pylosai import __version__
 from pylosai.api.admin import router as admin_router
+from pylosai.api.auth import router as auth_router
 from pylosai.api.chat import router as chat_router
 from pylosai.api.embeddings import router as embeddings_router
 from pylosai.api.health import router as health_router
@@ -166,6 +167,7 @@ def create_app(
     application.include_router(models_router)
     application.include_router(chat_router)
     application.include_router(embeddings_router)
+    application.include_router(auth_router)
     application.include_router(admin_router)
     application.include_router(usage_router)
     application.include_router(observability_router)

@@ -13,6 +13,7 @@ from pylosai.auth.dependencies import AuthContext, PermissionDeniedError, requir
 from pylosai.core.budget import check_budget, record_spend
 from pylosai.core.cache import ResponseCache
 from pylosai.core.cost import calculate_cost_usd, estimate_tokens, record_usage, resolve_rate
+from pylosai.core.errors import GatewayError
 from pylosai.core.guardrails import GuardrailPipeline, PIIMaskingSession
 from pylosai.core.middleware import get_request_id
 from pylosai.core.ratelimit import RateLimiter, RateLimitRule
@@ -238,6 +239,13 @@ async def chat_completions(
     background_tasks: BackgroundTasks,
 ) -> ChatCompletionResponse | StreamingResponse:
     """Execute full gateway pipeline for non-streaming and streaming chat completions."""
+    if getattr(request.app.state.settings, "kill_switch_ai", False):
+        raise GatewayError(
+            "AI processing is temporarily disabled by an operator kill switch.",
+            status_code=503,
+            error_type="service_unavailable",
+            code="ai_kill_switch_active",
+        )
     t0 = time.perf_counter()
     ctx = await _authenticate_and_authorize(request, payload, response)
     org_id = ctx.org_id if ctx is not None else _DEFAULT_PUBLIC_ORG

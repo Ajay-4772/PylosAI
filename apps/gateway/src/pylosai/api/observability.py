@@ -47,13 +47,15 @@ async def list_request_logs(
     ctx: Annotated[AuthContext, Depends(require_role("admin", "member", "viewer"))],
     session: Annotated[AsyncSession, Depends(get_db_session)],
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[RequestLogSummary]:
-    """List recent request logs for the authenticated organization."""
+    """List paginated request logs for the authenticated organization."""
     await set_tenant_context(session, ctx.org_id)
     stmt = (
         select(RequestLog)
         .where(RequestLog.org_id == ctx.org_id)
         .order_by(RequestLog.created_at.desc())
+        .offset(offset)
         .limit(limit)
     )
     rows = (await session.execute(stmt)).scalars().all()

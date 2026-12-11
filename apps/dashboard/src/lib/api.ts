@@ -64,6 +64,16 @@ export interface RequestLogItem {
   created_at: string;
 }
 
+export interface AuthSessionResponse {
+  org_id: string;
+  user_id: string;
+  email: string;
+  role: string;
+  api_key: string;
+  refresh_token: string;
+  expires_at: string;
+}
+
 export class ApiClientError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -98,6 +108,39 @@ async function requestJson<T>(
   if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
+
+export const authApi = {
+  signup: async (
+    gatewayUrl: string,
+    payload: { org_name: string; email: string; password: string },
+  ): Promise<AuthSessionResponse> => {
+    const res = await fetch(`${gatewayUrl.replace(/\/+$/, "")}/auth/signup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      throw new ApiClientError(body.error?.message ?? `HTTP ${res.status}`, res.status);
+    }
+    return (await res.json()) as AuthSessionResponse;
+  },
+  login: async (
+    gatewayUrl: string,
+    payload: { email: string; password: string },
+  ): Promise<AuthSessionResponse> => {
+    const res = await fetch(`${gatewayUrl.replace(/\/+$/, "")}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      throw new ApiClientError(body.error?.message ?? `HTTP ${res.status}`, res.status);
+    }
+    return (await res.json()) as AuthSessionResponse;
+  },
+};
 
 export const adminApi = {
   getReady: (s: DashboardSession) => requestJson<ReadyStatus>(s, "/ready"),
