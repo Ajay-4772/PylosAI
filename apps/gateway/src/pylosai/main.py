@@ -13,7 +13,11 @@ from pylosai.api.models import router as models_router
 from pylosai.config import Settings, get_settings
 from pylosai.core.errors import register_exception_handlers
 from pylosai.core.middleware import RequestIDMiddleware
+from pylosai.providers.anthropic import AnthropicProvider
 from pylosai.providers.base import BaseProvider
+from pylosai.providers.gemini import GeminiProvider
+from pylosai.providers.generic import GenericOpenAIProvider
+from pylosai.providers.groq import GroqProvider
 from pylosai.providers.ollama import OllamaProvider
 from pylosai.providers.openai import OpenAIProvider
 
@@ -30,6 +34,46 @@ def _build_default_providers(
                 client,
                 api_key=settings.openai_api_key.get_secret_value(),
                 base_url=settings.openai_base_url,
+                timeout=settings.request_timeout_seconds,
+            )
+        )
+    if settings.anthropic_api_key is not None:
+        providers.append(
+            AnthropicProvider(
+                client,
+                api_key=settings.anthropic_api_key.get_secret_value(),
+                base_url=settings.anthropic_base_url,
+                timeout=settings.request_timeout_seconds,
+            )
+        )
+    if settings.gemini_api_key is not None:
+        providers.append(
+            GeminiProvider(
+                client,
+                api_key=settings.gemini_api_key.get_secret_value(),
+                base_url=settings.gemini_base_url,
+                timeout=settings.request_timeout_seconds,
+            )
+        )
+    if settings.groq_api_key is not None:
+        providers.append(
+            GroqProvider(
+                client,
+                api_key=settings.groq_api_key.get_secret_value(),
+                base_url=settings.groq_base_url,
+                timeout=settings.request_timeout_seconds,
+            )
+        )
+    if settings.generic_base_url is not None:
+        providers.append(
+            GenericOpenAIProvider(
+                client,
+                base_url=settings.generic_base_url,
+                api_key=(
+                    settings.generic_api_key.get_secret_value()
+                    if settings.generic_api_key is not None
+                    else None
+                ),
                 timeout=settings.request_timeout_seconds,
             )
         )

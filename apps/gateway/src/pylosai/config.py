@@ -30,6 +30,14 @@ class Settings(BaseSettings):
     # Upstream providers (Phase 1)
     openai_api_key: SecretStr | None = None
     openai_base_url: str = "https://api.openai.com/v1"
+    anthropic_api_key: SecretStr | None = None
+    anthropic_base_url: str = "https://api.anthropic.com/v1"
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    groq_api_key: SecretStr | None = None
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    generic_base_url: str | None = None
+    generic_api_key: SecretStr | None = None
     ollama_base_url: str = "http://localhost:11434"
     request_timeout_seconds: float = Field(default=60.0, gt=0.0, le=600.0)
 
