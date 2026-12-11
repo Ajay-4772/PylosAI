@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 6: `core/cost.py` (`Decimal` cost calculation, token fallback estimator), Alembic migration `0004_usage_records` (`model_pricing`, `usage_records` with `FORCE ROW LEVEL SECURITY`), `/admin/pricing` and `/admin/usage` rollup API, and live Postgres rollup tests.
 - Phase 5: `/v1/embeddings` endpoint (OpenAI + Ollama), two-tier `ResponseCache` (exact Redis cache + `pgvector` semantic similarity cache with false-hit safety guards, TTL, `X-PylosAI-Cache: bypass`, `X-Cache` headers), Alembic migration `0003_semantic_cache`, and live Redis/pgvector tests.
 - Phase 4: Atomic Redis Lua token-bucket rate limiter (`RPM` and `TPM` per key/team/model with `fail_open`/`fail_closed` Redis resilience), Postgres monthly `Budget` enforcer (soft alerts and hard stops), Alembic migration `0002_rate_limits_budgets` with `FORCE ROW LEVEL SECURITY`, and live Redis/Postgres tests.
 - Phase 3: `CircuitBreaker` (`CLOSED`/`OPEN`/`HALF_OPEN`), `ModelRouter` (model aliases, weighted load balancing, exponential backoff + jitter retries, pre-stream fallback, safe mid-stream SSE error handling), and chaos test suite.
