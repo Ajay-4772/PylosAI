@@ -1,0 +1,31 @@
+# PylosAI Project Status
+
+Living document tracking phase progress, architectural decisions, assumptions, and open questions.
+
+## Phase Checklist
+
+- [x] **Phase 0: Foundation** — Repo, Apache-2.0 license, monorepo layout, `uv` + `ruff` + `mypy` + `pytest`, `docker-compose.yml` (Postgres pgvector + Redis), GitHub Actions CI, typed env config
+- [ ] **Phase 1: Core proxy** — `/health`, `/ready`, `/v1/models`, `/v1/chat/completions` (stream & non-stream), provider base class, OpenAI & Ollama adapters, contract tests
+- [ ] **Phase 2: Auth and multi-tenancy** — Alembic migrations, orgs/teams/users/roles, hashed API keys, encrypted provider credentials
+- [ ] **Phase 3: Routing and reliability** — Model aliases, fallback chains, retries with backoff, circuit breaker, weighted load balancing, chaos tests
+- [ ] **Phase 4: Rate limits and budgets** — Redis Lua token bucket (RPM/TPM), per key/team/model limits, monthly budgets
+- [ ] **Phase 5: Caching** — Exact cache (Redis) + semantic cache (pgvector), `/v1/embeddings`, TTL, bypass headers
+- [ ] **Phase 6: Cost and usage** — Pricing table, token counting, per-request cost, daily rollups, usage API
+- [ ] **Phase 7: Guardrails** — PII masking/unmasking, prompt-injection heuristics, blocklists, plugin hooks
+- [ ] **Phase 8: Observability** — Async batched request logging, OpenTelemetry traces, Prometheus metrics, Grafana JSON, request replay
+- [ ] **Phase 9: Dashboard** — Next.js App Router admin UI
+- [ ] **Phase 10: CLI, SDKs, plugins** — Typer CLI (`pylosai`), Python SDK (`pylosai`), JS SDK (`@pylosai/sdk`), LangChain callback, VS Code extension
+- [ ] **Phase 11: Deployment** — Multi-stage Dockerfiles, prod compose with Caddy, Helm chart, live demo
+- [ ] **Phase 12: Quality and launch** — Load tests & benchmark report, security audit, MkDocs site, `v0.1.0` release
+
+## Architectural Decisions
+
+1. **Naming:** Project name `PylosAI`, repo `pylosai`, Python package & CLI `pylosai`, npm SDK `@pylosai/sdk`, Docker image `pylosai`.
+2. **Configuration:** Typed `pydantic-settings` (`Settings`) with `PYLOSAI_` prefix, `SecretStr` for secrets, zero hardcoded credentials.
+3. **Database & Cache:** PostgreSQL 16 with `pgvector` (`pgvector/pgvector:pg16`) and Redis 7 (`redis:7-alpine`).
+4. **Quality Gates:** `ruff` (lint + format), `mypy` (strict mode on `src/pylosai`), `pytest` + `pytest-asyncio` enforced in pre-commit and GitHub Actions CI.
+
+## Assumptions & Open Questions
+
+- *Assumption (Phase 0):* Local Python environment uses Python 3.12+ (`requires-python = ">=3.12"`). CI targets Python 3.12.
+- *Open (Phase 1):* Confirm which upstream providers to prioritize alongside OpenAI and Ollama (Gemini, Groq, Anthropic).
