@@ -12,7 +12,7 @@ Living document tracking phase progress, architectural decisions, assumptions, a
 - [x] **Phase 5: Caching** — Exact cache (Redis) + semantic cache (pgvector), `/v1/embeddings`, TTL, bypass headers, `X-Cache` headers, false-hit safety tests
 - [x] **Phase 6: Cost and usage** — Updatable pricing table (`/admin/pricing`), `Decimal` cost calculation, token fallback estimator, `usage_records` with `FORCE ROW LEVEL SECURITY`, `/admin/usage` rollups by day/key/team/model/provider
 - [x] **Phase 7: Guardrails** — Reversible PII masking/unmasking (email, phone, card, Aadhaar, PAN), prompt-injection heuristics, blocklists, size/token limits, `GuardrailPlugin` hook interface, and example plugins (`SecretLeakGuardrail`, `WordCountLimitPlugin`)
-- [ ] **Phase 8: Observability** — Async batched request logging, OpenTelemetry traces, Prometheus metrics, Grafana JSON, request replay
+- [x] **Phase 8: Observability** — Async batched `request_logs` (`asyncio.Queue`), OpenTelemetry tracing, Prometheus `/metrics`, Grafana dashboard JSON (`deploy/grafana/pylosai-dashboard.json`), `/admin/logs` & `/admin/logs/{id}/replay`
 - [ ] **Phase 9: Dashboard** — Next.js App Router admin UI
 - [ ] **Phase 10: CLI, SDKs, plugins** — Typer CLI (`pylosai`), Python SDK (`pylosai`), JS SDK (`@pylosai/sdk`), LangChain callback, VS Code extension
 - [ ] **Phase 11: Deployment** — Multi-stage Dockerfiles, prod compose with Caddy, Helm chart, live demo

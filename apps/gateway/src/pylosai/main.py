@@ -12,6 +12,7 @@ from pylosai.api.chat import router as chat_router
 from pylosai.api.embeddings import router as embeddings_router
 from pylosai.api.health import router as health_router
 from pylosai.api.models import router as models_router
+from pylosai.api.observability import router as observability_router
 from pylosai.api.usage import router as usage_router
 from pylosai.config import Settings, get_settings
 from pylosai.core.errors import register_exception_handlers
@@ -141,6 +142,7 @@ def create_app(
     application.include_router(embeddings_router)
     application.include_router(admin_router)
     application.include_router(usage_router)
+    application.include_router(observability_router)
     return application
 
 

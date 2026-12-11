@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Phase 8: `AsyncBatchLogger` (`asyncio.Queue` non-blocking batched Postgres logger), Alembic migration `0005_request_logs` (`FORCE ROW LEVEL SECURITY`), Prometheus `/metrics`, OpenTelemetry tracing, `/admin/logs` & `/admin/logs/{id}/replay`, and `deploy/grafana/pylosai-dashboard.json`.
 - Phase 7: `core/guardrails.py` (reversible PII masking/unmasking, prompt-injection heuristics, blocklists, size/token limits), `plugins/base.py` (`GuardrailPlugin` hook interface), `plugins/examples.py` (`SecretLeakGuardrail`, `WordCountLimitPlugin`), and guardrail tests.
 - Phase 6: `core/cost.py` (`Decimal` cost calculation, token fallback estimator), Alembic migration `0004_usage_records` (`model_pricing`, `usage_records` with `FORCE ROW LEVEL SECURITY`), `/admin/pricing` and `/admin/usage` rollup API, and live Postgres rollup tests.
 - Phase 5: `/v1/embeddings` endpoint (OpenAI + Ollama), two-tier `ResponseCache` (exact Redis cache + `pgvector` semantic similarity cache with false-hit safety guards, TTL, `X-PylosAI-Cache: bypass`, `X-Cache` headers), Alembic migration `0003_semantic_cache`, and live Redis/pgvector tests.
